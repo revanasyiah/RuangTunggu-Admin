@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RuangTunggu Admin</title><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<section id="login" class="login">
+  <div class="wave"><div class="logo-card"><img src="assets/logo.png" alt="RuangTunggu"></div>
+    <h1>Admin RuangTunggu</h1><p id="authDescription">Masuk untuk mengatur antrean dan loket</p></div>
+  <form id="loginForm" class="card" novalidate>
+    <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" placeholder="Masukkan email admin">
+    <label for="pass">Kata sandi</label><input id="pass" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi">
+    <div id="loginErr" class="error hidden"></div>
+    <div style="height:22px"></div><button id="loginBtn" class="btn full" type="submit">Login</button>
+    <button id="authToggle" class="auth-toggle" type="button">Belum punya akun? Daftar</button>
+  </form>
+  <p class="foot">Khusus petugas loket &amp; admin rumah sakit</p>
+</section>
+
+<section id="app" class="hidden">
+  <header class="wave"><div class="wrap top">
+    <div class="logo-card"><img src="assets/logo.png" alt=""></div>
+    <div><h1>RuangTunggu Admin</h1><small>Pengaturan antrean &amp; loket</small></div><div class="sp"></div>
+    <div class="who"><div class="avatar" id="av">AD</div><span id="who"></span><button class="out" id="logout">Keluar</button></div>
+  </div></header>
+  <main class="wrap main">
+    <nav class="tabs"><button class="tab on" data-v="loket">Kontrol Loket</button><button class="tab" data-v="antrean">Semua Antrean</button><button class="tab" data-v="setting">Pengaturan</button></nav>
+    <div class="stats" id="stats"></div>
+    <div id="v-loket"><div class="bar"><select id="fRs"></select></div><div class="grid" id="lokets"></div></div>
+    <div id="v-antrean" class="hidden card"><div class="bar"><input id="q" placeholder="Cari nomor / rumah sakit / poli / dokter"><select id="fSt"><option value="">Semua status</option><option value="ACTIVE">Aktif</option><option value="PAUSED">Dijeda</option><option value="COMPLETED">Selesai</option><option value="CANCELLED">Dibatalkan</option></select></div><div class="scroll" id="tbl"></div></div>
+    <div id="v-setting" class="hidden card"><h3 style="margin-bottom:4px">Pengaturan Poli</h3><p class="sub" style="margin-bottom:12px">Rata-rata waktu konsultasi dipakai aplikasi untuk estimasi waktu tunggu.</p><div class="scroll" id="poliTbl"></div></div>
+  </main>
+</section>
+<div id="toast" class="toast hidden"></div>
+<script type="module" src="js/app.js"></script>
+</body></html>
