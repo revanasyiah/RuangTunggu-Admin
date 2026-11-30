@@ -1,13 +1,13 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendEmailVerification,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,collectionGroup,collection,onSnapshot,doc,updateDoc,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {firebaseConfig,adminEmail} from "./firebase-config.js";
+import {firebaseConfig,adminEmails} from "./firebase-config.js";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let Q=[],POLI=[],unsub=[];
 let isSignUp=false;
-const allowedAdminEmail=adminEmail.toLowerCase();
+const allowedAdminEmails=new Set(adminEmails.map(email=>email.toLowerCase()));
 const num=s=>parseInt(String(s).split("-")[1])||0,pre=s=>String(s).split("-")[0];
 const code=(p,n)=>`${p}-${String(n).padStart(3,"0")}`;
 const phaseOf=r=>r<=0?"DIPANGGIL":r<=3?"PERINGATAN_DEKAT":"MENUNGGU";
@@ -33,7 +33,7 @@ $("#loginForm").addEventListener("submit",async e=>{
   const b=$("#loginBtn"),er=$("#loginErr");er.classList.add("hidden");$$("#login input").forEach(i=>i.classList.remove("err"));
   const em=$("#email").value.trim(),pw=$("#pass").value;
   if(!em||!pw){er.textContent="Email dan kata sandi wajib diisi";er.classList.remove("hidden");return}
-  if(isSignUp&&em.toLowerCase()!==allowedAdminEmail){showAuthMessage("Pendaftaran hanya tersedia untuk email admin yang diizinkan");$("#email").classList.add("err");return}
+  if(isSignUp&&!allowedAdminEmails.has(em.toLowerCase())){showAuthMessage("Pendaftaran hanya tersedia untuk email admin yang diizinkan");$("#email").classList.add("err");return}
   if(isSignUp&&pw.length<6){showAuthMessage("Kata sandi harus terdiri dari minimal 6 karakter");$("#pass").classList.add("err");return}
   b.disabled=true;$("#authToggle").disabled=true;b.textContent="Memproses...";
   try{
@@ -45,7 +45,7 @@ $("#loginForm").addEventListener("submit",async e=>{
       showAuthMessage(`Tautan verifikasi telah dikirim ke ${em}. Verifikasi email, lalu masuk kembali.`,true);
     }else{
       const credential=await signInWithEmailAndPassword(auth,em,pw);
-      if((credential.user.email||"").toLowerCase()!==allowedAdminEmail){
+      if(!allowedAdminEmails.has((credential.user.email||"").toLowerCase())){
         await signOut(auth);showAuthMessage("Akun ini tidak memiliki akses admin");return;
       }
       if(!credential.user.emailVerified){
@@ -73,7 +73,7 @@ $("#logout").onclick=()=>signOut(auth);
 onAuthStateChanged(auth,async u=>{
   unsub.forEach(f=>f());unsub=[];
   if(!u){$("#app").classList.add("hidden");$("#login").classList.remove("hidden");return}
-  if((u.email||"").toLowerCase()!==allowedAdminEmail){await signOut(auth);showAuthMessage("Akun ini tidak memiliki akses admin");return}
+  if(!allowedAdminEmails.has((u.email||"").toLowerCase())){await signOut(auth);showAuthMessage("Akun ini tidak memiliki akses admin");return}
   if(!u.emailVerified){showAuthMessage("Verifikasi email Anda sebelum masuk");return}
   $("#login").classList.add("hidden");$("#app").classList.remove("hidden");
   $("#who").textContent=u.email;$("#av").textContent=(u.email||"AD").slice(0,2).toUpperCase();start()});
