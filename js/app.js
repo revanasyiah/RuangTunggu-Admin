@@ -64,9 +64,12 @@ $("#loginForm").addEventListener("submit",async e=>{
       "auth/network-request-failed":"Tidak dapat terhubung ke Firebase. Periksa koneksi internet.",
       "auth/unauthorized-domain":"Domain web ini belum diizinkan di Firebase Authentication.",
       "auth/invalid-api-key":"Konfigurasi Firebase tidak valid. Periksa API key dan appId.",
+      "auth/api-key-not-valid.-please-pass-a-valid-api-key.":"API key Firebase tidak valid. Gunakan konfigurasi dari aplikasi Web di Firebase Console.",
+      "auth/app-not-authorized":"Aplikasi web belum diizinkan untuk menggunakan Firebase Authentication.",
+      "auth/configuration-not-found":"Penyedia Email/Password belum diaktifkan di Firebase Authentication.",
       "auth/invalid-credential":"Email atau kata sandi salah."
     };
-    showAuthMessage(messages[e.code]||(isSignUp?"Pendaftaran gagal. Periksa koneksi dan pengaturan Firebase.":"Gagal masuk. Periksa koneksi dan konfigurasi Firebase."));
+    showAuthMessage(messages[e.code]||(e.code?`Firebase gagal (${e.code}). Periksa konfigurasi dan pengaturan Authentication.`:(isSignUp?"Pendaftaran gagal. Periksa koneksi dan pengaturan Firebase.":"Gagal masuk. Periksa koneksi dan konfigurasi Firebase.")));
     $("#pass").classList.add("err");
   }finally{b.disabled=false;$("#authToggle").disabled=false;b.textContent=isSignUp?"Daftar":"Login"}});
 $("#logout").onclick=()=>signOut(auth);

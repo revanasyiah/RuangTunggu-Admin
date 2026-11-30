@@ -5,7 +5,7 @@ Website admin untuk mengatur antrean & loket. HTML + CSS + JavaScript (tanpa bui
 Buka lewat server lokal (modul ES tidak jalan dari file://):  `npx serve .`  atau  `python -m http.server 8080`
 
 ## Setup Firebase (wajib, sekali saja)
-1. Console > Project settings > Add app > Web. Salin `appId` ke `js/firebase-config.js`.
+1. Console > Project settings > Add app > Web. Salin seluruh objek `firebaseConfig` dari konfigurasi Web ke `js/firebase-config.js` agar API key dan app ID cocok. Jangan mengganti API key dengan key sembarang.
 2. `adminEmails` di `js/firebase-config.js` berisi email admin yang diizinkan: `dndaauliaa03@gmail.com`, `faridabdul938@gmail.com`, `miyykya@gmail.com`, `putriimendy@gmail.com`, dan `revaadinta466@gmail.com`.
 3. Authentication > Sign-in method: aktifkan Email/Password. Setiap admin pilih **Daftar** dengan email yang diizinkan, membuat kata sandi minimal 6 karakter, lalu membuka tautan verifikasi Firebase. Sesudah itu admin dapat masuk dengan email dan kata sandi yang dibuat. UID tidak perlu dimasukkan manual. Kata sandi tidak disimpan di kode.
 4. Authentication > Settings > Authorized domains: tambahkan domain tempat web di-host.
